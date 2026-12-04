@@ -990,3 +990,33 @@ strong {
   .clients-carousel__group[aria-hidden="true"] { display: none; }
   .clients-carousel__item { max-width: 100%; }
 }
+/* Mantém as logos em uma faixa contínua */
+#prova-social .clients-carousel__window {
+  overflow: hidden;
+}
+
+#prova-social .clients-carousel__belt {
+  display: flex;
+  width: max-content;
+  animation: clients-glide 60s linear infinite !important;
+}
+
+#prova-social .clients-carousel__group {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: auto;
+  padding: 0 24px 0 0;
+}
+
+#prova-social .clients-carousel__group[aria-hidden="true"] {
+  display: flex;
+}
+
+/* Pausa ao passar o mouse e retoma quando ele sai */
+#prova-social .clients-carousel__window:hover
+.clients-carousel__belt,
+#prova-social .clients-carousel__window:focus-within
+.clients-carousel__belt {
+  animation-play-state: paused !important;
+}
