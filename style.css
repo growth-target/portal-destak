@@ -970,3 +970,23 @@ strong {
 #cta-final .hero__microcopy {
   text-align: center;
 }
+/* Clientes atendidos: faixa contínua, sem controles */
+.clients-carousel { min-width: 0; }
+.clients-carousel__window { overflow: hidden; margin-top: 32px; padding: 8px 0; }
+.clients-carousel__belt { display: flex; width: max-content; animation: clients-glide 60s linear infinite; }
+.clients-carousel__group { display: flex; gap: 24px; flex-shrink: 0; list-style: none; margin: 0; padding: 0 24px 0 0; }
+.clients-carousel__item { width: 280px; height: 180px; flex: 0 0 280px; padding: 16px; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid #dce0e3; border-radius: 12px; }
+.clients-carousel__item img { width: 100%; height: 100%; object-fit: contain; }
+.clients-carousel__window:hover .clients-carousel__belt,
+.clients-carousel__window:focus-within .clients-carousel__belt,
+.clients-carousel__window:active .clients-carousel__belt { animation-play-state: paused; }
+.clients-carousel__window:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: 4px; }
+@keyframes clients-glide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 540px) { .clients-carousel__item { width: 240px; flex-basis: 240px; height: 165px; } .clients-carousel__belt { animation-duration: 52s; } }
+@media (prefers-reduced-motion: reduce) {
+  .clients-carousel__window { overflow: visible; }
+  .clients-carousel__belt { animation: none; width: 100%; }
+  .clients-carousel__group { flex-wrap: wrap; justify-content: center; width: 100%; padding: 0; }
+  .clients-carousel__group[aria-hidden="true"] { display: none; }
+  .clients-carousel__item { max-width: 100%; }
+}
